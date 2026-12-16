@@ -8,7 +8,7 @@ Seintje op je telefoon als de surfcondities goed zijn in **Domburg** en **Reness
 ## Architectuur
 Alles draait op een **Cloudflare Worker** (`surf-zeeland`) in je Cloudflare-account:
 1. **Elk uur (cron, minuut 7)** haalt de Worker voorspellingen op via [Open-Meteo](https://open-meteo.com): swell (hoogte, periode, richting) uit de golfmodellen van ECMWF (WAM) en DWD, wind uit **KNMI HARMONIE** (`knmi_seamless`) met **ECMWF IFS** als terugval.
-2. Een uur is *goed* als **alles** klopt: swellhoogte binnen bereik, periode lang genoeg, swellrichting in het venster van de spot én wind offshore of zwak. Minimaal 2 goede uren achter elkaar = surfvenster.
+2. Een uur is *goed* als **alles** klopt: swellhoogte binnen bereik, periode lang genoeg, swellrichting in het venster van de spot én wind offshore of zwak. Staat bij een spot een **getijvoorkeur** (bijv. laag tot midden), dan moet ook het getij kloppen. Minimaal 2 goede uren achter elkaar = surfvenster.
 3. Per venster gaat er één melding **24, 12 en 6 uur vooraf** via [ntfy.sh](https://ntfy.sh).
 4. **Cloudflare KV** (namespace `surf-zeeland`) bewaart de instellingen (`config`), welke meldingen al verstuurd zijn (`sent`), recente meldingen (`alerts`) en de laatste check (`lastcheck`).
 5. Het **dashboard** (zelfde Worker) toont de huidige swell en wind per spot, een score per uur, de volgende goede vensters, de laatste check en recente meldingen. Het is een webapp: in Safari → Deel → *Zet op beginscherm*.
@@ -24,7 +24,7 @@ Alles draait op een **Cloudflare Worker** (`surf-zeeland`) in je Cloudflare-acco
 | `checker.py`, `.github/workflows/check.yml` | Oude GitHub-versie; planning uitgezet, alleen nog handmatig te starten |
 
 ## Instellingen aanpassen
-Open het dashboard → **⚙︎ Instellingen**. Je kunt per spot aanpassen: min./max. swellhoogte, min. periode, swellrichting (van/tot), offshore windrichting (van/tot), max. offshore wind, zwakke-windgrens en of de spot actief is. Verder het ntfy-topic, de meldtijden (uren vooraf) en het minimale aantal uren per venster. Opslaan vraagt de **admin-PIN**.
+Open het dashboard → **⚙︎ Instellingen**. Je kunt per spot aanpassen: min./max. swellhoogte, min. periode, swellrichting (van/tot), offshore windrichting (van/tot), max. offshore wind, zwakke-windgrens, de getijvoorkeur (alle getijden, alleen laag, laag tot midden, alleen midden, midden tot hoog, alleen hoog) en of de spot actief is. Verder het ntfy-topic, de meldtijden (uren vooraf) en het minimale aantal uren per venster. Opslaan vraagt de **admin-PIN**.
 
 Richtingen zijn in graden waar swell of wind **vandaan** komt, met de klok mee (N=0, O=90, Z=180, W=270). "Van 250 tot 20" loopt via het noorden.
 

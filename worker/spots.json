@@ -26,7 +26,8 @@
       "offshore_dir_from": 90,
       "offshore_dir_to": 200,
       "light_wind_kmh": 12,
-      "max_wind_kmh": 30
+      "max_wind_kmh": 30,
+      "tide_pref": "low_mid"
     },
     {
       "id": "renesse",
@@ -47,7 +48,8 @@
       "offshore_dir_from": 110,
       "offshore_dir_to": 220,
       "light_wind_kmh": 12,
-      "max_wind_kmh": 30
+      "max_wind_kmh": 30,
+      "tide_pref": "low_mid"
     }
   ]
 }
