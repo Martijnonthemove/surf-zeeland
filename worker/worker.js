@@ -121,7 +121,6 @@ export default {
     if (p === "/api/config" && req.method === "GET") return json(await getCfg(env));
     if (p === "/api/check") return json({ dryRun: true, wouldSend: await check(env, { dryRun: true }) });
     if (p === "/api/config" && req.method === "PUT") {
-      if (!env.ADMIN_PIN || req.headers.get("x-admin-pin") !== env.ADMIN_PIN) return json({ error: "Onjuiste PIN" }, 401);
       let c; try { c = await req.json(); } catch { return json({ error: "Geen geldige JSON" }, 400); }
       const e = validate(c); if (e) return json({ error: e }, 400);
       await env.SURF.put("config", JSON.stringify(c)); return json({ ok: true });
@@ -164,7 +163,6 @@ select{font-size:16px;padding:6px;border:1px solid #ccd;border-radius:6px;backgr
 <div class="card"><h2>🔔 Meldingen</h2><p>Installeer de gratis app <b>ntfy</b> (App Store) en abonneer je op topic <code id="topic"></code>.</p><a class="btn" id="sub" href="#">Abonneer in ntfy</a>
 <small>Seintje 24, 12 en 6 uur voor een goed surfvenster. Data: Open-Meteo (golfmodellen ECMWF/DWD, wind KNMI HARMONIE met ECMWF als terugval).</small></div></main>
 <dialog id="dlg"><div class="dlg"><h2>Instellingen</h2><div id="form"></div>
-<label>Admin-PIN <input id="pin" type="password" inputmode="numeric" autocomplete="off"></label>
 <button class="btn" onclick="save()">Opslaan</button><button class="btn" style="background:#888" onclick="dlg.close()">Sluiten</button><p id="msg" class="muted"></p></div></dialog>
 <script>
 const K=["N","NNO","NO","ONO","O","OZO","ZO","ZZO","Z","ZZW","ZW","WZW","W","WNW","NW","NNW"],k=d=>d==null?"?":K[Math.round((d%360)/22.5)%16];
@@ -196,7 +194,7 @@ function openSet(){const c=D.config;let h='<label>ntfy-topic <input id="c_topic"
  form.innerHTML=h+'<small>Richtingen in graden waar swell/wind vandaan komt, met de klok mee (N=0, O=90, Z=180, W=270). "Van 250 tot 20" loopt via het noorden.</small>';msg.textContent="";dlg.showModal()}
 async function save(){const c=structuredClone(D.config);c.ntfy_topic=c_topic.value.trim();c.lead_times_hours=c_leads.value.split(",").map(Number).filter(x=>x>0);c.min_window_hours=+c_min.value;
  c.spots.forEach((s,i)=>{s.enabled=document.getElementById("e_"+i).checked;F.forEach(([f])=>s[f]=parseFloat(document.getElementById("s_"+i+"_"+f).value));s.tide_pref=document.getElementById("t_"+i).value});
- const r=await fetch("/api/config",{method:"PUT",headers:{"content-type":"application/json","x-admin-pin":pin.value},body:JSON.stringify(c)});const j=await r.json();
+ const r=await fetch("/api/config",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(c)});const j=await r.json();
  if(r.ok){msg.textContent="Opgeslagen ✅";await load();setTimeout(()=>dlg.close(),800)}else msg.textContent="Fout: "+j.error}
 load().catch(e=>app.textContent="Fout bij laden: "+e);setInterval(load,15*60e3);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");

@@ -18,17 +18,15 @@ Alles draait op een **Cloudflare Worker** (`surf-zeeland`) in je Cloudflare-acco
 |---|---|
 | `worker/worker.js` | Worker-code: check, meldingen, dashboard en API |
 | `worker/spots.json` | Startinstellingen (alleen gebruikt zolang er nog niets in KV staat) |
-| Cloudflare → Workers & Pages → `surf-zeeland` | De draaiende Worker, cron, logs en het geheim `ADMIN_PIN` |
+| Cloudflare → Workers & Pages → `surf-zeeland` | De draaiende Worker, cron en logs |
 | Cloudflare → KV → `surf-zeeland` | Actuele instellingen en status |
 | `docs/` | GitHub Pages: stuurt door naar het dashboard |
 | `checker.py`, `.github/workflows/check.yml` | Oude GitHub-versie; planning uitgezet, alleen nog handmatig te starten |
 
 ## Instellingen aanpassen
-Open het dashboard → **⚙︎ Instellingen**. Je kunt per spot aanpassen: min./max. swellhoogte, min. periode, swellrichting (van/tot), offshore windrichting (van/tot), max. offshore wind, zwakke-windgrens, de getijvoorkeur (alle getijden, alleen laag, laag tot midden, alleen midden, midden tot hoog, alleen hoog) en of de spot actief is. Verder het ntfy-topic, de meldtijden (uren vooraf) en het minimale aantal uren per venster. Opslaan vraagt de **admin-PIN**.
+Open het dashboard → **⚙︎ Instellingen**. Je kunt per spot aanpassen: min./max. swellhoogte, min. periode, swellrichting (van/tot), offshore windrichting (van/tot), max. offshore wind, zwakke-windgrens, de getijvoorkeur (alle getijden, alleen laag, laag tot midden, alleen midden, midden tot hoog, alleen hoog) en of de spot actief is. Verder het ntfy-topic, de meldtijden (uren vooraf) en het minimale aantal uren per venster.
 
 Richtingen zijn in graden waar swell of wind **vandaan** komt, met de klok mee (N=0, O=90, Z=180, W=270). "Van 250 tot 20" loopt via het noorden.
-
-PIN vergeten of wijzigen: Cloudflare → Workers → `surf-zeeland` → Settings → Variables and Secrets → `ADMIN_PIN`.
 
 ## Handige adressen
 - `/api/data`: alle data van het dashboard (JSON)
@@ -43,4 +41,4 @@ Pas `worker/worker.js` aan en deploy met `npx wrangler deploy` in de map `worker
 2. Tik op **+**, vul topic `surf-zeeland-33d496e466` in (server ntfy.sh) en tik op *Subscribe*.
 
 ## Vrienden laten meedoen
-Stuur ze de link naar het dashboard; daar staan het topic en een abonneerknop. Iedereen met het topic krijgt de meldingen. Het topic is geheim maar niet beveiligd: deel het alleen met wie je wilt. Instellingen wijzigen kan alleen met de PIN.
+Stuur ze de link naar het dashboard; daar staan het topic en een abonneerknop. Iedereen met het topic krijgt de meldingen. Het topic is geheim maar niet beveiligd: deel het alleen met wie je wilt. Iedereen met de link naar het dashboard kan de instellingen wijzigen.
